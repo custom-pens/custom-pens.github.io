@@ -14,420 +14,343 @@
       --accent: var(--tg-theme-button-color, #b8860b);
       --accent-text: var(--tg-theme-button-text-color, #ffffff);
       --danger: #c0392b;
-      --border: rgba(128, 128, 128, 0.2);
-      --radius: 14px;
+      --border: rgba(128, 128, 128, 0.25);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.45; padding-bottom: 80px; }
-    header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; padding: 12px 16px; }
-    .header-inner { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 70px; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
     .logo { font-size: 1.15rem; font-weight: 700; }
-    .header-actions { display: flex; gap: 8px; align-items: center; }
-    button { cursor: pointer; border: none; border-radius: 10px; font-weight: 600; font-size: 0.9rem; padding: 9px 14px; transition: opacity 0.2s; }
-    button:active { opacity: 0.8; }
+    .actions { display: flex; gap: 8px; }
+    button { cursor: pointer; border: none; border-radius: 10px; font-weight: 600; font-size: 0.9rem; padding: 9px 14px; }
     .btn-primary { background: var(--accent); color: var(--accent-text); }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
     .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 0.8rem; }
     .container { max-width: 900px; margin: 16px auto; padding: 0 14px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
-    .card img { width: 100%; height: 220px; object-fit: cover; background: rgba(128,128,128,0.1); cursor: pointer; }
-    .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
-    .card-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
-    .card-desc { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; flex: 1; white-space: pre-line; }
-    .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; }
-    .price { font-size: 1.1rem; font-weight: 700; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 9999; }
-    .modal { background: var(--card); color: var(--text); border-radius: var(--radius); max-width: 440px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 20px; }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .modal-header h2 { font-size: 1.2rem; }
-    .close-btn { background: none; font-size: 1.5rem; padding: 0 6px; color: var(--muted); }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
-    input, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 1rem; background: var(--bg); color: var(--text); }
-    textarea { resize: vertical; min-height: 70px; }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); gap: 8px; }
-    .cart-total { font-size: 1.1rem; font-weight: 700; text-align: right; margin: 14px 0; }
-    .lightbox-img { width: 100%; border-radius: 10px; max-height: 70vh; object-fit: contain; }
-    .admin-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
-    .admin-item img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
-    .admin-item-info { flex: 1; }
-    .empty-state { text-align: center; padding: 50px 16px; color: var(--muted); grid-column: 1 / -1; }
-    .status-msg { margin-top: 10px; font-size: 0.9rem; font-weight: 600; text-align: center; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .card img { width: 100%; height: 210px; object-fit: cover; cursor: pointer; }
+    .card-body { padding: 12px; display: flex; flex-direction: column; flex: 1; }
+    .card-title { font-weight: 700; margin-bottom: 4px; }
+    .card-desc { color: var(--muted); font-size: 0.85rem; margin-bottom: 10px; flex: 1; white-space: pre-line; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; }
+    .price { font-weight: 700; font-size: 1.05rem; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100; }
+    .modal { background: var(--card); color: var(--text); border-radius: 14px; max-width: 420px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 18px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .close-btn { background: none; font-size: 1.5rem; color: var(--muted); padding: 0 6px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+    input, textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 10px; font-size: 1rem; background: var(--bg); color: var(--text); }
+    textarea { min-height: 65px; resize: vertical; }
+    .row-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); gap: 8px; }
+    .row-item img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; }
+    .msg { margin-top: 10px; font-size: 0.9rem; font-weight: 600; text-align: center; word-break: break-word; }
+    .empty { text-align: center; padding: 40px 16px; color: var(--muted); grid-column: 1 / -1; }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="header-inner">
-    <div class="logo" id="siteLogo">Майстерня Нікіти</div>
-    <div class="header-actions">
-      <button type="button" class="btn-outline" onclick="document.getElementById('adminModal').style.display='flex'">⚙️ Адмін</button>
-      <button type="button" class="btn-primary" onclick="document.getElementById('cartModal').style.display='flex'; if(window.updateCartUI) window.updateCartUI();">🛒 (<span id="cartCount">0</span>)</button>
-    </div>
+  <div class="logo">Майстерня Нікіти</div>
+  <div class="actions">
+    <button type="button" class="btn-outline" id="openAdminBtn">⚙️ Адмін</button>
+    <button type="button" class="btn-primary" id="openCartBtn">🛒 (<span id="cartCount">0</span>)</button>
   </div>
 </header>
 
 <main class="container">
   <section class="grid" id="catalog">
-    <div class="empty-state">Завантаження вітрини...</div>
+    <div class="empty">Завантаження вітрини...</div>
   </section>
 </main>
 
-<div class="modal-backdrop" id="cartModal">
+<div class="modal-bg" id="cartModal">
   <div class="modal">
-    <div class="modal-header">
-      <h2>Ваше замовлення</h2>
-      <button type="button" class="close-btn" onclick="document.getElementById('cartModal').style.display='none'">&times;</button>
+    <div class="modal-head">
+      <h3>Ваше замовлення</h3>
+      <button type="button" class="close-btn" id="closeCartBtn">&times;</button>
     </div>
     <div id="cartItems"></div>
-    <div class="cart-total" id="cartTotal"></div>
-    <div id="orderForm">
-      <div class="form-group">
-        <label>Ваше ім'я *</label>
-        <input type="text" id="custName" placeholder="Як до вас звертатися?" />
-      </div>
-      <div class="form-group">
-        <label>Telegram або телефон *</label>
-        <input type="text" id="custContact" placeholder="@username або +380..." />
-      </div>
-      <div class="form-group">
-        <label>Коментар (доставка, побажання)</label>
-        <textarea id="custComment" placeholder="Місто, відділення Нової Пошти..."></textarea>
-      </div>
-      <button type="button" class="btn-primary" style="width: 100%;" id="orderSubmitBtn" onclick="window.handleOrderSubmit()">Оформити замовлення</button>
-      <div class="status-msg" id="orderStatus"></div>
+    <div id="cartTotal" style="font-weight:700; text-align:right; margin:12px 0;"></div>
+    <div id="orderBox">
+      <div class="field"><label>Ваше ім'я *</label><input type="text" id="custName" placeholder="Ім'я" /></div>
+      <div class="field"><label>Telegram або телефон *</label><input type="text" id="custContact" placeholder="@username або +380..." /></div>
+      <div class="field"><label>Коментар</label><textarea id="custComment" placeholder="Місто, відділення Нової Пошти..."></textarea></div>
+      <button type="button" class="btn-primary" style="width:100%;" id="sendOrderBtn">Оформити замовлення</button>
+      <div class="msg" id="orderMsg"></div>
     </div>
   </div>
 </div>
 
-<div class="modal-backdrop" id="adminModal">
+<div class="modal-bg" id="adminModal">
   <div class="modal">
-    <div class="modal-header">
-      <h2>Адмін-панель</h2>
-      <button type="button" class="close-btn" onclick="document.getElementById('adminModal').style.display='none'">&times;</button>
+    <div class="modal-head">
+      <h3>Адмін-панель</h3>
+      <button type="button" class="close-btn" id="closeAdminBtn">&times;</button>
     </div>
-    <div id="adminLoginView">
-      <div class="form-group">
-        <label>Пароль майстра</label>
-        <input type="password" id="adminPassInput" placeholder="Введіть пароль" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('btnLoginSubmit').click();}" />
-      </div>
-      <button type="button" class="btn-primary" style="width: 100%;" id="btnLoginSubmit" onclick="if(document.getElementById('adminPassInput').value.trim()==='nikita2026'){document.getElementById('adminLoginView').style.display='none';document.getElementById('adminPanelView').style.display='block';window.isAdmin=true;if(window.renderAdminList)window.renderAdminList();}else{document.getElementById('loginError').textContent='Невірний пароль';}">Увійти</button>
-      <div class="status-msg" id="loginError" style="color: var(--danger);"></div>
+    <div id="loginBox">
+      <div class="field"><label>Пароль майстра</label><input type="password" id="passInput" placeholder="Введіть пароль" /></div>
+      <button type="button" class="btn-primary" style="width:100%;" id="loginBtn">Увійти</button>
+      <div class="msg" id="loginMsg" style="color:var(--danger);"></div>
     </div>
-    <div id="adminPanelView" style="display: none;">
-      <h3 style="margin-bottom: 10px; font-size: 1rem;">Додати нову ручку</h3>
-      <div id="addPenForm">
-        <div class="form-group">
-          <label>Фото ручки *</label>
-          <input type="file" id="penPhoto" accept="image/*" />
-        </div>
-        <div class="form-group">
-          <label>Назва моделі *</label>
-          <input type="text" id="penTitle" placeholder="Наприклад: Ручка з мореного дуба" />
-        </div>
-        <div class="form-group">
-          <label>Опис</label>
-          <textarea id="penDesc" placeholder="Матеріал, фурнітура, стрижень..."></textarea>
-        </div>
-        <div class="form-group">
-          <label>Ціна (грн) *</label>
-          <input type="number" id="penPrice" min="1" step="any" placeholder="1500" />
-        </div>
-        <button type="button" class="btn-primary" style="width: 100%;" id="addPenBtn" onclick="window.handleAddPen()">Опублікувати</button>
-        <div class="status-msg" id="adminStatus"></div>
-      </div>
-      <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border);" />
-      <h3 style="margin-bottom: 10px; font-size: 1rem;">Товари на вітрині</h3>
-      <div id="adminItemsList"></div>
+    <div id="panelBox" style="display:none;">
+      <div class="field"><label>Фото ручки *</label><input type="file" id="penPhoto" accept="image/*" /></div>
+      <div class="field"><label>Назва моделі *</label><input type="text" id="penTitle" placeholder="Наприклад: Морений дуб" /></div>
+      <div class="field"><label>Опис</label><textarea id="penDesc" placeholder="Опис ручки..."></textarea></div>
+      <div class="field"><label>Ціна (грн) *</label><input type="number" id="penPrice" placeholder="1500" /></div>
+      <button type="button" class="btn-primary" style="width:100%;" id="publishBtn">Опублікувати</button>
+      <div class="msg" id="adminMsg"></div>
+      <hr style="margin:18px 0; border:none; border-top:1px solid var(--border);" />
+      <h4 style="margin-bottom:8px;">Товари на вітрині</h4>
+      <div id="adminList"></div>
     </div>
   </div>
 </div>
 
-<div class="modal-backdrop" id="photoModal" onclick="if(event.target===this)this.style.display='none'">
-  <div class="modal" style="max-width: 600px; text-align: center;">
-    <div class="modal-header">
-      <h2 id="photoModalTitle"></h2>
-      <button type="button" class="close-btn" onclick="document.getElementById('photoModal').style.display='none'">&times;</button>
+<div class="modal-bg" id="photoModal">
+  <div class="modal" style="max-width:600px; text-align:center;">
+    <div class="modal-head">
+      <h3 id="photoTitle"></h3>
+      <button type="button" class="close-btn" id="closePhotoBtn">&times;</button>
     </div>
-    <img id="photoModalImg" class="lightbox-img" src="" alt="" />
+    <img id="photoImg" style="width:100%; border-radius:10px; max-height:70vh; object-fit:contain;" src="" alt="" />
   </div>
 </div>
 
 <script>
+  var CFG = {
+    PASS: "nikita2026",
+    BOT: "9145615994:AAFRQVe4IafN_fDxWyJpv_46gdcpbUmTULc",
+    CHAT: "5549581246",
+    SB_URL: "https://supabase.co",
+    SB_KEY: "sb_publishable_qvzA3TS_tOTX5d_aqFD76g_x3ZYBkda"
+  };
+
   var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
   if (tg) {
     tg.ready();
     tg.expand();
     if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
       var u = tg.initDataUnsafe.user;
-      var fullName = [u.first_name, u.last_name].filter(Boolean).join(" ");
-      if (fullName) document.getElementById("custName").value = fullName;
+      var fn = [u.first_name, u.last_name].filter(Boolean).join(" ");
+      if (fn) document.getElementById("custName").value = fn;
       if (u.username) document.getElementById("custContact").value = "@" + u.username;
     }
   }
 
-  var CONFIG = {
-    SITE_TITLE: "Майстерня Нікіти",
-    CURRENCY: "грн",
-    TELEGRAM_BOT_TOKEN: "9145615994:AAFRQVe4IafN_fDxWyJpv_46gdcpbUmTULc",
-    TELEGRAM_CHAT_ID: "5549581246",
-    SUPABASE_URL: "https://supabase.co",
-    SUPABASE_KEY: "sb_publishable_qvzA3TS_tOTX5d_aqFD76g_x3ZYBkda"
+  var pens = [];
+  var cart = [];
+  try { cart = JSON.parse(localStorage.getItem("nikita_cart") || "[]"); } catch (e) {}
+  var headers = { "apikey": CFG.SB_KEY, "Authorization": "Bearer " + CFG.SB_KEY };
+
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, function(m) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m];
+    });
+  }
+
+  document.getElementById("openAdminBtn").onclick = function() {
+    document.getElementById("adminModal").style.display = "flex";
+  };
+  document.getElementById("closeAdminBtn").onclick = function() {
+    document.getElementById("adminModal").style.display = "none";
+  };
+  document.getElementById("openCartBtn").onclick = function() {
+    renderCart();
+    document.getElementById("orderMsg").textContent = "";
+    document.getElementById("cartModal").style.display = "flex";
+  };
+  document.getElementById("closeCartBtn").onclick = function() {
+    document.getElementById("cartModal").style.display = "none";
+  };
+  document.getElementById("closePhotoBtn").onclick = function() {
+    document.getElementById("photoModal").style.display = "none";
   };
 
-  var pens = [];
+  document.getElementById("loginBtn").onclick = function() {
+    var val = document.getElementById("passInput").value.trim();
+    if (val === CFG.PASS) {
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("panelBox").style.display = "block";
+      renderAdmin();
+    } else {
+      document.getElementById("loginMsg").textContent = "Невірний пароль";
+    }
+  };
+
+  document.getElementById("publishBtn").onclick = async function() {
+    var btn = document.getElementById("publishBtn");
+    var msg = document.getElementById("adminMsg");
+    var fileEl = document.getElementById("penPhoto");
+    var title = document.getElementById("penTitle").value.trim();
+    var desc = document.getElementById("penDesc").value.trim();
+    var price = Number(document.getElementById("penPrice").value);
+    var file = fileEl.files && fileEl.files[0];
+
+    if (!file) { msg.style.color = "var(--danger)"; msg.textContent = "Оберіть фото!"; return; }
+    if (!title || !price) { msg.style.color = "var(--danger)"; msg.textContent = "Введіть назву та ціну!"; return; }
+
+    btn.disabled = true;
+    msg.style.color = "var(--text)";
 Будьте обачні, використовуючи код.
-var cart = [];
-try { cart = JSON.parse(localStorage.getItem("nikita_cart") || "[]"); } catch (e) { cart = []; }
-window.isAdmin = false;
-var sbHeaders = {
-"apikey": CONFIG.SUPABASE_KEY,
-"Authorization": "Bearer " + CONFIG.SUPABASE_KEY
-};
-function escapeHtml(str) {
-return String(str).replace(/[&<>"']/g, function(m) {
-return { "&": "&", "<": "<", ">": ">", """: """, "'": "'" }[m];
-});
-}
-async function loadPens() {
-var catalog = document.getElementById("catalog");
+msg.textContent = "1/2 Завантажуємо фото...";
 try {
-var res = await fetch(CONFIG.SUPABASE_URL + "/rest/v1/pens?select=*&order=created_at.desc", {
-headers: sbHeaders
-});
-if (!res.ok) throw new Error("Код бази: " + res.status);
-pens = await res.json();
-renderCatalog();
-if (window.isAdmin) window.renderAdminList();
-} catch (err) {
-catalog.innerHTML = "<div class="empty-state">Помилка завантаження: " + escapeHtml(err.message) + "";
-}
-}
-function renderCatalog() {
-var catalog = document.getElementById("catalog");
-if (!pens || pens.length === 0) {
-catalog.innerHTML = "<div class="empty-state">Вітрина поки порожня. Натисніть «⚙️ Адмін» у верхньому кутку, щоб додати першу ручку!";
-return;
-}
-var html = "";
-for (var i = 0; i < pens.length; i++) {
-var p = pens[i];
-html += "<div class="card">" +
-"<img src="" + p.image_url + "" alt="" + escapeHtml(p.title) + "" onclick="openPhoto(" + i + ")" />" +
-"<div class="card-body">" +
-"<div class="card-title">" + escapeHtml(p.title) + "" +
-"<div class="card-desc">" + escapeHtml(p.description || "") + "" +
-"<div class="card-footer">" +
-"<div class="price">" + p.price + " " + CONFIG.CURRENCY + "" +
-"<button type="button" class="btn-primary" onclick="addToCart(" + p.id + ")">У кошик" +
-"";
-}
-catalog.innerHTML = html;
-}
-function openPhoto(index) {
-var p = pens[index];
-if (!p) return;
-document.getElementById("photoModalImg").src = p.image_url;
-document.getElementById("photoModalTitle").textContent = p.title;
-document.getElementById("photoModal").style.display = "flex";
-}
-window.updateCartUI = function() {
-document.getElementById("cartCount").textContent = cart.length;
-try { localStorage.setItem("nikita_cart", JSON.stringify(cart)); } catch (e) {}
-var container = document.getElementById("cartItems");
-var totalEl = document.getElementById("cartTotal");
-var formEl = document.getElementById("orderForm");
-if (cart.length === 0) {
-container.innerHTML = "<p style="color: var(--muted); text-align: center; padding: 20px 0;">Кошик порожній";
-totalEl.textContent = "";
-formEl.style.display = "none";
-return;
-}
-formEl.style.display = "block";
-var total = 0;
-var html = "";
-for (var i = 0; i < cart.length; i++) {
-total += Number(cart[i].price);
-html += "<div class="cart-item">" +
-"" + escapeHtml(cart[i].title) + "
-" +
-"<span style="color: var(--muted); font-size: 0.85rem;">" + cart[i].price + " " + CONFIG.CURRENCY + "" +
-"<button type="button" class="btn-danger" onclick="removeFromCart(" + i + ")">✕" +
-"";
-}
-container.innerHTML = html;
-totalEl.textContent = "Разом: " + total + " " + CONFIG.CURRENCY;
-};
-function addToCart(id) {
-var pen = null;
-for (var i = 0; i < pens.length; i++) {
-if (pens[i].id === id) { pen = pens[i]; break; }
-}
-if (!pen) return;
-for (var j = 0; j < cart.length; j++) {
-if (cart[j].id === id) {
-alert("Ця ручка вже у вашому кошику.");
-return;
-}
-}
-cart.push({ id: pen.id, title: pen.title, price: pen.price });
-window.updateCartUI();
-}
-function removeFromCart(index) {
-cart.splice(index, 1);
-window.updateCartUI();
-}
-window.handleOrderSubmit = async function() {
-if (cart.length === 0) return;
-var name = document.getElementById("custName").value.trim();
-var contact = document.getElementById("custContact").value.trim();
-var comment = document.getElementById("custComment").value.trim();
-var status = document.getElementById("orderStatus");
-if (!name || !contact) {
-status.style.color = "var(--danger)";
-status.textContent = "Заповніть ім'я та контакт!";
-return;
-}
-var btn = document.getElementById("orderSubmitBtn");
-btn.disabled = true;
-btn.textContent = "Надсилаємо...";
-var total = 0;
-var lines = [];
-for (var i = 0; i < cart.length; i++) {
-total += Number(cart[i].price);
-lines.push((i + 1) + ". " + cart[i].title + " — " + cart[i].price + " " + CONFIG.CURRENCY);
-}
-var message = "🖋 Нове замовлення з вітрини!\n\n👤 Клієнт: " + name + "\n📞 Контакт: " + contact + "\n💬 Коментар: " + (comment || "—") + "\n\n📦 Обрані ручки:\n" + lines.join("\n") + "\n\n💰 Сума: " + total + " " + CONFIG.CURRENCY;
-try {
-var res = await fetch("telegram.org" + CONFIG.TELEGRAM_BOT_TOKEN + "/sendMessage", {
+var ext = (file.name.split(".").pop() || "jpg").replace(/[^a-zA-Z0-9]/g, "");
+var fname = Date.now() + "_" + Math.floor(Math.random() * 10000) + "." + ext;
+var upRes = await fetch(CFG.SB_URL + "/storage/v1/object/pen-photos/" + fname, {
 method: "POST",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ chat_id: CONFIG.TELEGRAM_CHAT_ID, text: message })
-});
-var data = await res.json();
-if (!data.ok) throw new Error(data.description || "Помилка Telegram API");
-cart = [];
-window.updateCartUI();
-document.getElementById("custComment").value = "";
-status.style.color = "green";
-status.textContent = "✅ Замовлення надіслано майстру!";
-} catch (err) {
-status.style.color = "var(--danger)";
-status.textContent = "❌ Помилка: " + err.message;
-} finally {
-btn.disabled = false;
-btn.textContent = "Оформити замовлення";
-}
-};
-window.handleAddPen = async function() {
-var btn = document.getElementById("addPenBtn");
-var status = document.getElementById("adminStatus");
-var fileInput = document.getElementById("penPhoto");
-var title = document.getElementById("penTitle").value.trim();
-var description = document.getElementById("penDesc").value.trim();
-var price = Number(document.getElementById("penPrice").value);
-var file = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
-if (!file) {
-status.style.color = "var(--danger)";
-status.textContent = "Оберіть фото ручки!";
-return;
-}
-if (!title || !price) {
-status.style.color = "var(--danger)";
-status.textContent = "Вкажіть назву та ціну!";
-return;
-}
-btn.disabled = true;
-btn.textContent = "Завантаження фото...";
-status.style.color = "var(--text)";
-status.textContent = "Завантажуємо фото в базу...";
-try {
-var fileExt = file.name.split(".").pop() || "jpg";
-var fileName = Date.now() + "_" + Math.random().toString(36).substring(2, 8) + "." + fileExt;
-var uploadRes = await fetch(CONFIG.SUPABASE_URL + "/storage/v1/object/pen-photos/" + fileName, {
-method: "POST",
-headers: {
-"apikey": CONFIG.SUPABASE_KEY,
-"Authorization": "Bearer " + CONFIG.SUPABASE_KEY,
-"Content-Type": file.type || "image/jpeg"
-},
+headers: { "apikey": CFG.SB_KEY, "Authorization": "Bearer " + CFG.SB_KEY, "Content-Type": file.type || "image/jpeg" },
 body: file
 });
-if (!uploadRes.ok) {
-var errTxt = await uploadRes.text();
-throw new Error("Помилка фото (" + uploadRes.status + "): " + errTxt);
-}
-var publicUrl = CONFIG.SUPABASE_URL + "/storage/v1/object/public/pen-photos/" + fileName;
-var insertRes = await fetch(CONFIG.SUPABASE_URL + "/rest/v1/pens", {
+if (!upRes.ok) throw new Error("Фото (" + upRes.status + "): " + await upRes.text());
+msg.textContent = "2/2 Зберігаємо в таблицю...";
+var imgUrl = CFG.SB_URL + "/storage/v1/object/public/pen-photos/" + fname;
+var dbRes = await fetch(CFG.SB_URL + "/rest/v1/pens", {
 method: "POST",
-headers: {
-"apikey": CONFIG.SUPABASE_KEY,
-"Authorization": "Bearer " + CONFIG.SUPABASE_KEY,
-"Content-Type": "application/json",
-"Prefer": "return=minimal"
-},
-body: JSON.stringify({ title: title, description: description, price: price, image_url: publicUrl })
+headers: { "apikey": CFG.SB_KEY, "Authorization": "Bearer " + CFG.SB_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" },
+body: JSON.stringify({ title: title, description: desc, price: price, image_url: imgUrl })
 });
-if (!insertRes.ok) {
-var insTxt = await insertRes.text();
-throw new Error("Помилка таблиці (" + insertRes.status + "): " + insTxt);
-}
-fileInput.value = "";
+if (!dbRes.ok) throw new Error("База (" + dbRes.status + "): " + await dbRes.text());
+fileEl.value = "";
 document.getElementById("penTitle").value = "";
 document.getElementById("penDesc").value = "";
 document.getElementById("penPrice").value = "";
-status.style.color = "green";
-status.textContent = "✅ Ручку успішно додано на вітрину!";
+msg.style.color = "green";
+msg.textContent = "✅ Успішно опубліковано!";
 await loadPens();
-} catch (err) {
-status.style.color = "var(--danger)";
-status.textContent = "❌ " + err.message;
+} catch (e) {
+msg.style.color = "var(--danger)";
+msg.textContent = "❌ " + e.message;
 } finally {
 btn.disabled = false;
-btn.textContent = "Опублікувати";
 }
 };
-window.renderAdminList = function() {
-var list = document.getElementById("adminItemsList");
+async function loadPens() {
+var box = document.getElementById("catalog");
+try {
+var res = await fetch(CFG.SB_URL + "/rest/v1/pens?select=*&order=created_at.desc", { headers: headers });
+if (!res.ok) throw new Error("HTTP " + res.status);
+pens = await res.json();
+renderCatalog();
+renderAdmin();
+} catch (e) {
+box.innerHTML = "<div class="empty">Помилка бази: " + esc(e.message) + "";
+}
+}
+function renderCatalog() {
+var box = document.getElementById("catalog");
 if (!pens || pens.length === 0) {
-list.innerHTML = "<p style="color: var(--muted);">Немає доданих товарів.";
+box.innerHTML = "<div class="empty">Вітрина порожня. Натисніть «⚙️ Адмін» зверху, щоб додати першу ручку!";
 return;
 }
-var html = "";
-for (var i = 0; i < pens.length; i++) {
-var p = pens[i];
-html += "<div class="admin-item">" +
-"<img src="" + p.image_url + "" alt="" />" +
-"<div class="admin-item-info">" + escapeHtml(p.title) + "
-" +
-"<span style="color: var(--muted); font-size: 0.85rem;">" + p.price + " " + CONFIG.CURRENCY + "" +
-"<button type="button" class="btn-danger" onclick="deletePen(" + i + ")">Видалити" +
+box.innerHTML = pens.map(function(p, i) {
+return "<div class="card">" +
+"<img src="" + p.image_url + "" onclick="showPic(" + i + ")" />" +
+"<div class="card-body">" +
+"<div class="card-title">" + esc(p.title) + "" +
+"<div class="card-desc">" + esc(p.description) + "" +
+"<div class="card-footer">" +
+"<div class="price">" + p.price + " грн" +
+"<button type="button" class="btn-primary" onclick="addCart(" + i + ")">У кошик" +
 "";
+}).join("");
 }
-list.innerHTML = html;
-};
-async function deletePen(index) {
-var p = pens[index];
-if (!p) return;
-if (!confirm("Видалити цю ручку з вітрини?")) return;
+function renderAdmin() {
+var list = document.getElementById("adminList");
+if (!pens || pens.length === 0) {
+list.innerHTML = "<p style="color:var(--muted); font-size:0.85rem;">Товарів поки немає.";
+return;
+}
+list.innerHTML = pens.map(function(p, i) {
+return "<div class="row-item">" +
+"<img src="" + p.image_url + "" />" +
+"<div style="flex:1;">" + esc(p.title) + "
+<span style="color:var(--muted); font-size:0.8rem;">" + p.price + " грн" +
+"<button type="button" class="btn-danger" onclick="delPen(" + i + ")">Видалити" +
+"";
+}).join("");
+}
+async function delPen(i) {
+var p = pens[i];
+if (!p || !confirm("Видалити цю ручку?")) return;
 try {
-var delRes = await fetch(CONFIG.SUPABASE_URL + "/rest/v1/pens?id=eq." + p.id, {
-method: "DELETE",
-headers: sbHeaders
-});
-if (!delRes.ok) throw new Error("HTTP " + delRes.status);
-var fileName = p.image_url.split("/").pop();
-if (fileName) {
-await fetch(CONFIG.SUPABASE_URL + "/storage/v1/object/pen-photos/" + fileName, {
-method: "DELETE",
-headers: sbHeaders
-});
-}
+await fetch(CFG.SB_URL + "/rest/v1/pens?id=eq." + p.id, { method: "DELETE", headers: headers });
+var fn = p.image_url.split("/").pop();
+if (fn) await fetch(CFG.SB_URL + "/storage/v1/object/pen-photos/" + fn, { method: "DELETE", headers: headers });
 await loadPens();
-} catch (err) {
-alert("Помилка видалення: " + err.message);
+} catch (e) { alert("Помилка: " + e.message); }
 }
+function showPic(i) {
+var p = pens[i];
+if (!p) return;
+document.getElementById("photoImg").src = p.image_url;
+document.getElementById("photoTitle").textContent = p.title;
+document.getElementById("photoModal").style.display = "flex";
 }
-window.updateCartUI();
+function addCart(i) {
+var p = pens[i];
+if (!p) return;
+if (cart.some(function(x) { return x.id === p.id; })) { alert("Вже у кошику"); return; }
+cart.push({ id: p.id, title: p.title, price: p.price });
+renderCart();
+}
+function delCart(i) {
+cart.splice(i, 1);
+renderCart();
+}
+function renderCart() {
+document.getElementById("cartCount").textContent = cart.length;
+try { localStorage.setItem("nikita_cart", JSON.stringify(cart)); } catch (e) {}
+var box = document.getElementById("cartItems");
+var totEl = document.getElementById("cartTotal");
+var form = document.getElementById("orderBox");
+if (cart.length === 0) {
+box.innerHTML = "<p style="color:var(--muted); text-align:center; padding:16px 0;">Кошик порожній";
+totEl.textContent = "";
+form.style.display = "none";
+return;
+}
+form.style.display = "block";
+var sum = 0;
+box.innerHTML = cart.map(function(x, i) {
+sum += Number(x.price);
+return "<div class="row-item">" + esc(x.title) + "
+<span style="color:var(--muted); font-size:0.85rem;">" + x.price + " грн<button type="button" class="btn-danger" onclick="delCart(" + i + ")">✕";
+}).join("");
+totEl.textContent = "Разом: " + sum + " грн";
+}
+document.getElementById("sendOrderBtn").onclick = async function() {
+var name = document.getElementById("custName").value.trim();
+var contact = document.getElementById("custContact").value.trim();
+var comment = document.getElementById("custComment").value.trim();
+var msg = document.getElementById("orderMsg");
+var btn = document.getElementById("sendOrderBtn");
+if (!name || !contact) { msg.style.color = "var(--danger)"; msg.textContent = "Вкажіть ім'я та контакт!"; return; }
+btn.disabled = true;
+msg.style.color = "var(--text)";
+msg.textContent = "Надсилаємо замовлення...";
+var sum = 0;
+var items = cart.map(function(x, i) { sum += Number(x.price); return (i + 1) + ". " + x.title + " — " + x.price + " грн"; }).join("\n");
+var text = "🖋 Нове замовлення!\n\n👤 Клієнт: " + name + "\n📞 Контакт: " + contact + "\n💬 Коментар: " + (comment || "—") + "\n\n📦 Товари:\n" + items + "\n\n💰 Сума: " + sum + " грн";
+try {
+var res = await fetch("telegram.org" + CFG.BOT + "/sendMessage", {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ chat_id: CFG.CHAT, text: text })
+});
+var data = await res.json();
+if (!data.ok) throw new Error(data.description || "Помилка Telegram");
+cart = [];
+renderCart();
+document.getElementById("custComment").value = "";
+msg.style.color = "green";
+msg.textContent = "✅ Замовлення успішно надіслано!";
+} catch (e) {
+msg.style.color = "var(--danger)";
+msg.textContent = "❌ " + e.message;
+} finally {
+btn.disabled = false;
+}
+};
+renderCart();
 loadPens();
