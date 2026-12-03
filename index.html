@@ -1,10 +1,10 @@
+html
 <!DOCTYPE html>
 <html lang="uk">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Майстерня Нікіти — Кастомні ручки ручної роботи</title>
-  <script src="https://unpkg.com"></script>
   <style>
     :root {
       --bg: #f6f5f2;
@@ -38,7 +38,6 @@
       gap: 12px;
     }
     .logo { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.5px; }
-    .logo span { color: var(--accent); }
     .header-actions { display: flex; gap: 10px; align-items: center; }
 
     button {
@@ -174,10 +173,10 @@
 
 <header>
   <div class="header-inner">
-    <div class="logo" id="siteLogo">Майстерня <span>Нікіти</span></div>
+    <div class="logo" id="siteLogo">Майстерня Нікіти</div>
     <div class="header-actions">
-      <button type="button" class="btn-outline" onclick="openAdmin()">⚙️ Адмін</button>
-      <button type="button" class="btn-primary" onclick="openCart()">🛒 Кошик (<span id="cartCount">0</span>)</button>
+      <button type="button" class="btn-outline" id="adminOpenBtn">⚙️ Адмін</button>
+      <button type="button" class="btn-primary" id="cartOpenBtn">🛒 Кошик (<span id="cartCount">0</span>)</button>
     </div>
   </div>
 </header>
@@ -202,7 +201,7 @@
     <div id="cartItems"></div>
     <div class="cart-total" id="cartTotal"></div>
 
-    <form id="orderForm" onsubmit="submitOrder(event)">
+    <form id="orderForm">
       <div class="form-group">
         <label>Ваше ім'я *</label>
         <input type="text" id="custName" required placeholder="Як до вас звертатися?" />
@@ -231,15 +230,15 @@
     <div id="adminLoginView">
       <div class="form-group">
         <label>Введіть пароль майстра</label>
-        <input type="password" id="adminPassInput" placeholder="Пароль" onkeydown="if(event.key==='Enter') checkAdminPass()" />
+        <input type="password" id="adminPassInput" placeholder="Пароль" />
       </div>
-      <button type="button" class="btn-primary" style="width: 100%;" onclick="checkAdminPass()">Увійти</button>
+      <button type="button" class="btn-primary" style="width: 100%;" id="adminLoginBtn">Увійти</button>
       <div class="status-msg" id="loginError" style="color: var(--danger);"></div>
     </div>
 
     <div id="adminPanelView" style="display: none;">
       <h3 style="margin-bottom: 12px;">Додати нову ручку</h3>
-      <form id="addPenForm" onsubmit="addPen(event)">
+      <form id="addPenForm">
         <div class="form-group">
           <label>Фото ручки (з галереї або камери) *</label>
           <input type="file" id="penPhoto" accept="image/*" required />
@@ -270,40 +269,44 @@
 <div class="modal-backdrop" id="photoModal" onclick="closeModal('photoModal')">
   <div class="modal" style="max-width: 700px; text-align: center;" onclick="event.stopPropagation()">
     <div class="modal-header">
-      <h2 id="photoModalTitle"></h2
-                                 document.title = CONFIG.SITE_TITLE;
+      <h2 id="photoModalTitle"></h2>
+      <button type="button" class="close-btn" onclick="closeModal('photoModal')">&times;</button>
+    </div>
+    <img id="photoModalImg" class="lightbox-img" src="" alt="" />
+  </div>
+</div>
+
+<script>
+  document.title = CONFIG.SITE_TITLE;
+Будьте обачні, використовуючи код.
 document.getElementById('siteLogo').textContent = CONFIG.SITE_TITLE;
 document.getElementById('heroTitle').textContent = CONFIG.SITE_TITLE;
 document.getElementById('heroSubtitle').textContent = CONFIG.SITE_SUBTITLE;
 document.querySelectorAll('.currency-label').forEach(el => el.textContent = CONFIG.CURRENCY);
-let db = null;
-if (window.supabase) {
-db = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
-}
 let pens = [];
 let cart = JSON.parse(localStorage.getItem('nikita_cart') || '[]');
 let isAdminAuthenticated = false;
+const sbHeaders = {
+'apikey': CONFIG.SUPABASE_KEY,
+'Authorization': 'Bearer ' + CONFIG.SUPABASE_KEY
+};
 async function loadPens() {
 const catalog = document.getElementById('catalog');
-if (!db) {
-catalog.innerHTML = <div class="empty-state">Не вдалося підключитися до бази даних. Оновіть сторінку або перевірте інтернет.</div>;
-return;
-}
-const { data, error } = await db
-.from('pens')
-.select('*')
-.order('created_at', { ascending: false });
-if (error) {
-catalog.innerHTML = <div class="empty-state">Помилка бази даних: ${error.message}</div>;
-return;
-}
-pens = data || [];
+try {
+const res = await fetch(${CONFIG.SUPABASE_URL}/rest/v1/pens?select=*&order=created_at.desc, {
+headers: sbHeaders
+});
+if (!res.ok) throw new Error('HTTP ' + res.status);
+pens = await res.json();
 renderCatalog();
 if (isAdminAuthenticated) renderAdminList();
+} catch (err) {
+catalog.innerHTML = <div class="empty-state">Помилка завантаження: ${err.message}</div>;
+}
 }
 function renderCatalog() {
 const catalog = document.getElementById('catalog');
-if (pens.length === 0) {
+if (!pens || pens.length === 0) {
 catalog.innerHTML = <div class="empty-state">Вітрина поки порожня. Натисніть «⚙️ Адмін» у верхньому кутку, щоб додати першу ручку!</div>;
 return;
 }
@@ -343,7 +346,7 @@ function removeFromCart(index) {
 cart.splice(index, 1);
 updateCartUI();
 }
-async function submitOrder(e) {
+document.getElementById('orderForm').addEventListener('submit', async function(e) {
 e.preventDefault();
 if (cart.length === 0) return;
 const btn = document.getElementById('orderSubmitBtn');
@@ -382,11 +385,16 @@ status.textContent = '❌ Не вдалося надіслати замовле�
 btn.disabled = false;
 btn.textContent = 'Оформити замовлення';
 }
-}
-function openAdmin() {
+});
+document.getElementById('adminOpenBtn').addEventListener('click', function() {
 document.getElementById('adminModal').classList.add('active');
 if (isAdminAuthenticated) renderAdminList();
-}
+});
+document.getElementById('cartOpenBtn').addEventListener('click', function() {
+document.getElementById('orderStatus').textContent = '';
+updateCartUI();
+document.getElementById('cartModal').classList.add('active');
+});
 function checkAdminPass() {
 const val = document.getElementById('adminPassInput').value;
 if (val === CONFIG.ADMIN_PASSWORD) {
@@ -398,12 +406,12 @@ renderAdminList();
 document.getElementById('loginError').textContent = 'Невірний пароль';
 }
 }
-async function addPen(e) {
+document.getElementById('adminLoginBtn').addEventListener('click', checkAdminPass);
+document.getElementById('adminPassInput').addEventListener('keydown', function(e) {
+if (e.key === 'Enter') checkAdminPass();
+});
+document.getElementById('addPenForm').addEventListener('submit', async function(e) {
 e.preventDefault();
-if (!db) {
-alert('Немає з’єднання з базою Supabase. Оновіть сторінку.');
-return;
-}
 const btn = document.getElementById('addPenBtn');
 const status = document.getElementById('adminStatus');
 const fileInput = document.getElementById('penPhoto');
@@ -415,35 +423,50 @@ status.textContent = '';
 try {
 const fileExt = file.name.split('.').pop();
 const fileName = ${Date.now()}_${Math.random().toString(36).substring(2, 8)}.${fileExt};
-const { error: uploadError } = await db.storage
-.from('pen-photos')
-.upload(fileName, file);
-if (uploadError) throw uploadError;
-const { data: urlData } = db.storage
-.from('pen-photos')
-.getPublicUrl(fileName);
+const uploadRes = await fetch(${CONFIG.SUPABASE_URL}/storage/v1/object/pen-photos/${fileName}, {
+method: 'POST',
+headers: {
+...sbHeaders,
+'Content-Type': file.type || 'image/jpeg'
+},
+body: file
+});
+if (!uploadRes.ok) {
+const errText = await uploadRes.text();
+throw new Error('Фото не завантажилось: ' + errText);
+}
+const publicUrl = ${CONFIG.SUPABASE_URL}/storage/v1/object/public/pen-photos/${fileName};
 const title = document.getElementById('penTitle').value.trim();
 const description = document.getElementById('penDesc').value.trim();
 const price = Number(document.getElementById('penPrice').value);
-const { error: insertError } = await db
-.from('pens')
-.insert([{ title, description, price, image_url: urlData.publicUrl }]);
-if (insertError) throw insertError;
+const insertRes = await fetch(${CONFIG.SUPABASE_URL}/rest/v1/pens, {
+method: 'POST',
+headers: {
+...sbHeaders,
+'Content-Type': 'application/json',
+'Prefer': 'return=minimal'
+},
+body: JSON.stringify({ title, description, price, image_url: publicUrl })
+});
+if (!insertRes.ok) {
+const errText = await insertRes.text();
+throw new Error('Помилка запису в базу: ' + errText);
+}
 document.getElementById('addPenForm').reset();
 status.style.color = 'green';
 status.textContent = '✅ Ручку додано на вітрину!';
 await loadPens();
 } catch (err) {
 status.style.color = 'var(--danger)';
-status.textContent = '❌ Помилка: ' + err.message;
+status.textContent = '❌ ' + err.message;
 } finally {
 btn.disabled = false;
 btn.textContent = 'Опублікувати на вітрину';
 }
-}
+});
 function renderAdminList() {
 const list = document.getElementById('adminItemsList');
-if (pens.length === 0) {
+if (!pens || pens.length === 0) {
 list.innerHTML = 'Немає доданих товарів.';
 return;
 }
@@ -452,21 +475,22 @@ list.innerHTML = pens.map(pen => <div class="admin-item"> <img src="${pen.image_
 async function deletePen(id, imageUrl) {
 if (!confirm('Видалити цю ручку з вітрини?')) return;
 try {
-const { error } = await db.from('pens').delete().eq('id', id);
-if (error) throw error;
+const delRes = await fetch(${CONFIG.SUPABASE_URL}/rest/v1/pens?id=eq.${id}, {
+method: 'DELETE',
+headers: sbHeaders
+});
+if (!delRes.ok) throw new Error('HTTP ' + delRes.status);
 const fileName = imageUrl.split('/').pop();
 if (fileName) {
-await db.storage.from('pen-photos').remove([fileName]);
+await fetch(${CONFIG.SUPABASE_URL}/storage/v1/object/pen-photos/${fileName}, {
+method: 'DELETE',
+headers: sbHeaders
+});
 }
 await loadPens();
 } catch (err) {
 alert('Помилка видалення: ' + err.message);
 }
-}
-function openCart() {
-document.getElementById('orderStatus').textContent = '';
-updateCartUI();
-document.getElementById('cartModal').classList.add('active');
 }
 function openPhoto(url, title) {
 document.getElementById('photoModalImg').src = url;
