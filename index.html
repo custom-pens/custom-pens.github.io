@@ -151,6 +151,30 @@
 </head>
 <body>
 
+<script>
+  const CONFIG = {
+    SITE_TITLE: "Майстерня Нікіти",
+    CURRENCY: "грн",
+    ADMIN_PASSWORD: "nikita2026",
+    TELEGRAM_BOT_TOKEN: "9145615994:AAFRQVe4IafN_fDxWyJpv_46gdcpbUmTULc",
+    TELEGRAM_CHAT_ID: "5549581246",
+    SUPABASE_URL: "https://supabase.co",
+    SUPABASE_KEY: "sb_publishable_qvzA3TS_tOTX5d_aqFD76g_x3ZYBkda"
+  };
+
+  function doAdminLogin() {
+    const val = document.getElementById('adminPassInput').value.trim();
+    if (val === CONFIG.ADMIN_PASSWORD) {
+      window.isAdminAuthenticated = true;
+      document.getElementById('adminLoginView').style.display = 'none';
+      document.getElementById('adminPanelView').style.display = 'block';
+      if (typeof renderAdminList === 'function') renderAdminList();
+    } else {
+      document.getElementById('loginError').textContent = 'Невірний пароль';
+    }
+  }
+</script>
+
 <header>
   <div class="header-inner">
     <div class="logo" id="siteLogo">Майстерня Нікіти</div>
@@ -209,9 +233,9 @@
     <div id="adminLoginView">
       <div class="form-group">
         <label>Введіть пароль майстра</label>
-        <input type="password" id="adminPassInput" placeholder="Пароль" onkeydown="if(event.key==='Enter') checkAdminPass()" />
+        <input type="password" id="adminPassInput" placeholder="Пароль" onkeydown="if(event.key==='Enter') doAdminLogin()" />
       </div>
-      <button type="button" class="btn-primary" style="width: 100%;" onclick="checkAdminPass()">Увійти</button>
+      <button type="button" class="btn-primary" style="width: 100%;" onclick="doAdminLogin()">Увійти</button>
       <div class="status-msg" id="loginError" style="color: var(--danger);"></div>
     </div>
 
@@ -227,8 +251,8 @@
           <input type="text" id="penTitle" required placeholder="Наприклад: Ручка з мореного дуба" />
         </div>
         <div class="form-group">
-          <label>Опис (матеріали, стрижень, комплектація)</label>
-          <textarea id="penDesc" placeholder="Матеріал корпусу, фурнітура, тип стрижня..."></textarea>
+          <label>Опис</label>
+          <textarea id="penDesc" placeholder="Опис виробу..."></textarea>
         </div>
         <div class="form-group">
           <label>Ціна (<span class="currency-label">грн</span>) *</label>
@@ -245,27 +269,11 @@
   </div>
 </div>
 
-<div class="modal-backdrop" id="photoModal" onclick="this.style.display='none'">
-  <div class="modal" style="max-width: 700px; text-align: center;" onclick="event.stopPropagation()">
-    <div class="modal-header">
-      <h2 id="photoModalTitle"></h2>
-      <button type="button" class="close-btn" onclick="document.getElementById('photoModal').style.display='none'">&times;</button>
-    </div>
-    <img id="photoModalImg" class="lightbox-img" src="" alt="" />
-  </div>
-</div>
-
-<script>
-  const CONFIG = {
-    SITE_TITLE: "Майстерня Нікіти",
-    CURRENCY: "грн",
-    ADMIN_PASSWORD: "nikita2026",
-    TELEGRAM_BOT_TOKEN: "9145615994:AAFRQVe4IafN_fDxWyJpv_46gdcpbUmTULc",
-    TELEGRAM_CHAT_ID: "5549581246",
-    SUPABASE_URL: "https://supabase.co",
-    SUPABASE_KEY: "sb_publishable_qvzA3TS_tOTX5d_aqFD76g_x3ZYBkda"
 Будьте обачні, використовуючи код.
-};
+×
+
+
+
 document.title = CONFIG.SITE_TITLE;
 document.getElementById('siteLogo').textContent = CONFIG.SITE_TITLE;
 document.getElementById('heroTitle').textContent = CONFIG.SITE_TITLE;
@@ -373,17 +381,6 @@ btn.disabled = false;
 btn.textContent = 'Оформити замовлення';
 }
 }
-function checkAdminPass() {
-const val = document.getElementById('adminPassInput').value;
-if (val === CONFIG.ADMIN_PASSWORD) {
-window.isAdminAuthenticated = true;
-document.getElementById('adminLoginView').style.display = 'none';
-document.getElementById('adminPanelView').style.display = 'block';
-renderAdminList();
-} else {
-document.getElementById('loginError').textContent = 'Невірний пароль';
-}
-}
 async function addPen(e) {
 e.preventDefault();
 const btn = document.getElementById('addPenBtn');
@@ -476,4 +473,3 @@ return str.replace(/[&<>"']/g, m => ({ '&': '&', '<': '<', '>': '>', '"': '"', "
 }
 updateCartUI();
 loadPens();
-
