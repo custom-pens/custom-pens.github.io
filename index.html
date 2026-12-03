@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -154,18 +153,13 @@ html
 <body>
 
 <script>
-  // ==========================================
-  // НАЛАШТУВАННЯ САЙТУ (ЗМІНЮЙТЕ ТУТ)
-  // ==========================================
   const CONFIG = {
     SITE_TITLE: "Майстерня Нікіти",
     SITE_SUBTITLE: "Ексклюзивні ручки ручної роботи з дерева, акрилу та металу",
     CURRENCY: "грн",
     ADMIN_PASSWORD: "nikita2026",
-
     TELEGRAM_BOT_TOKEN: "9145615994:AAFRQVe4IafN_fDxWyJpv_46gdcpbUmTULc",
     TELEGRAM_CHAT_ID: "5549581246",
-
     SUPABASE_URL: "https://supabase.co",
     SUPABASE_KEY: "sb_publishable_qvzA3TS_tOTX5d_aqFD76g_x3ZYBkda"
   };
@@ -278,9 +272,9 @@ html
 
 <script>
   document.title = CONFIG.SITE_TITLE;
+  document.getElementById('siteLogo').textContent = CONFIG.SITE_TITLE;
+  document.getElementById('heroTitle').textContent = CONFIG.SITE_TITLE;
 Будьте обачні, використовуючи код.
-document.getElementById('siteLogo').textContent = CONFIG.SITE_TITLE;
-document.getElementById('heroTitle').textContent = CONFIG.SITE_TITLE;
 document.getElementById('heroSubtitle').textContent = CONFIG.SITE_SUBTITLE;
 document.querySelectorAll('.currency-label').forEach(el => el.textContent = CONFIG.CURRENCY);
 let pens = [];
