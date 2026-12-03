@@ -53,7 +53,7 @@
     .admin-item img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
     .admin-item-info { flex: 1; }
     .empty-state { text-align: center; padding: 50px 16px; color: var(--muted); grid-column: 1 / -1; }
-    .status-msg { margin-top: 10px; font-size: 0.85rem; text-align: center; }
+    .status-msg { margin-top: 10px; font-size: 0.9rem; font-weight: 600; text-align: center; }
   </style>
 </head>
 <body>
@@ -82,22 +82,22 @@
     </div>
     <div id="cartItems"></div>
     <div class="cart-total" id="cartTotal"></div>
-    <form id="orderForm">
+    <div id="orderForm">
       <div class="form-group">
         <label>Ваше ім'я *</label>
-        <input type="text" id="custName" required placeholder="Як до вас звертатися?" />
+        <input type="text" id="custName" placeholder="Як до вас звертатися?" />
       </div>
       <div class="form-group">
         <label>Telegram або телефон *</label>
-        <input type="text" id="custContact" required placeholder="@username або +380..." />
+        <input type="text" id="custContact" placeholder="@username або +380..." />
       </div>
       <div class="form-group">
         <label>Коментар (доставка, побажання)</label>
         <textarea id="custComment" placeholder="Місто, відділення Нової Пошти..."></textarea>
       </div>
-      <button type="submit" class="btn-primary" style="width: 100%;" id="orderSubmitBtn">Оформити замовлення</button>
+      <button type="button" class="btn-primary" style="width: 100%;" id="orderSubmitBtn" onclick="window.handleOrderSubmit()">Оформити замовлення</button>
       <div class="status-msg" id="orderStatus"></div>
-    </form>
+    </div>
   </div>
 </div>
 
@@ -117,14 +117,14 @@
     </div>
     <div id="adminPanelView" style="display: none;">
       <h3 style="margin-bottom: 10px; font-size: 1rem;">Додати нову ручку</h3>
-      <form id="addPenForm">
+      <div id="addPenForm">
         <div class="form-group">
           <label>Фото ручки *</label>
-          <input type="file" id="penPhoto" accept="image/*" required />
+          <input type="file" id="penPhoto" accept="image/*" />
         </div>
         <div class="form-group">
           <label>Назва моделі *</label>
-          <input type="text" id="penTitle" required placeholder="Наприклад: Ручка з мореного дуба" />
+          <input type="text" id="penTitle" placeholder="Наприклад: Ручка з мореного дуба" />
         </div>
         <div class="form-group">
           <label>Опис</label>
@@ -132,11 +132,11 @@
         </div>
         <div class="form-group">
           <label>Ціна (грн) *</label>
-          <input type="number" id="penPrice" required min="1" step="any" placeholder="1500" />
+          <input type="number" id="penPrice" min="1" step="any" placeholder="1500" />
         </div>
-        <button type="submit" class="btn-primary" style="width: 100%;" id="addPenBtn">Опублікувати</button>
+        <button type="button" class="btn-primary" style="width: 100%;" id="addPenBtn" onclick="window.handleAddPen()">Опублікувати</button>
         <div class="status-msg" id="adminStatus"></div>
-      </form>
+      </div>
       <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border);" />
       <h3 style="margin-bottom: 10px; font-size: 1rem;">Товари на вітрині</h3>
       <div id="adminItemsList"></div>
@@ -177,8 +177,8 @@
   };
 
   var pens = [];
-  var cart = [];
 Будьте обачні, використовуючи код.
+var cart = [];
 try { cart = JSON.parse(localStorage.getItem("nikita_cart") || "[]"); } catch (e) { cart = []; }
 window.isAdmin = false;
 var sbHeaders = {
@@ -192,22 +192,16 @@ return { "&": "&", "<": "<", ">": ">", """: """, "'": "'" }[m];
 }
 async function loadPens() {
 var catalog = document.getElementById("catalog");
-var controller = new AbortController();
-var timer = setTimeout(function() { controller.abort(); }, 7000);
 try {
 var res = await fetch(CONFIG.SUPABASE_URL + "/rest/v1/pens?select=*&order=created_at.desc", {
-headers: sbHeaders,
-signal: controller.signal
+headers: sbHeaders
 });
-clearTimeout(timer);
 if (!res.ok) throw new Error("Код бази: " + res.status);
 pens = await res.json();
 renderCatalog();
 if (window.isAdmin) window.renderAdminList();
 } catch (err) {
-clearTimeout(timer);
-var msg = err.name === "AbortError" ? "Немає зв'язку з базою даних (перевірте інтернет або VPN)." : err.message;
-catalog.innerHTML = "<div class="empty-state">" + escapeHtml(msg) + "";
+catalog.innerHTML = "<div class="empty-state">Помилка завантаження: " + escapeHtml(err.message) + "";
 }
 }
 function renderCatalog() {
@@ -273,8 +267,7 @@ if (pens[i].id === id) { pen = pens[i]; break; }
 if (!pen) return;
 for (var j = 0; j < cart.length; j++) {
 if (cart[j].id === id) {
-if (tg && tg.showAlert) tg.showAlert("Ця ручка вже у вашому кошику.");
-else alert("Ця ручка вже у вашому кошику.");
+alert("Ця ручка вже у вашому кошику.");
 return;
 }
 }
@@ -285,16 +278,20 @@ function removeFromCart(index) {
 cart.splice(index, 1);
 window.updateCartUI();
 }
-document.getElementById("orderForm").onsubmit = async function(e) {
-e.preventDefault();
+window.handleOrderSubmit = async function() {
 if (cart.length === 0) return;
-var btn = document.getElementById("orderSubmitBtn");
-var status = document.getElementById("orderStatus");
-btn.disabled = true;
-btn.textContent = "Надсилаємо...";
 var name = document.getElementById("custName").value.trim();
 var contact = document.getElementById("custContact").value.trim();
 var comment = document.getElementById("custComment").value.trim();
+var status = document.getElementById("orderStatus");
+if (!name || !contact) {
+status.style.color = "var(--danger)";
+status.textContent = "Заповніть ім'я та контакт!";
+return;
+}
+var btn = document.getElementById("orderSubmitBtn");
+btn.disabled = true;
+btn.textContent = "Надсилаємо...";
 var total = 0;
 var lines = [];
 for (var i = 0; i < cart.length; i++) {
@@ -314,8 +311,7 @@ cart = [];
 window.updateCartUI();
 document.getElementById("custComment").value = "";
 status.style.color = "green";
-status.textContent = "✅ Замовлення надіслано майстру! Очікуйте на зв’язок.";
-if (tg && tg.showAlert) tg.showAlert("Замовлення успішно надіслано майстру!");
+status.textContent = "✅ Замовлення надіслано майстру!";
 } catch (err) {
 status.style.color = "var(--danger)";
 status.textContent = "❌ Помилка: " + err.message;
@@ -324,18 +320,30 @@ btn.disabled = false;
 btn.textContent = "Оформити замовлення";
 }
 };
-document.getElementById("addPenForm").onsubmit = async function(e) {
-e.preventDefault();
+window.handleAddPen = async function() {
 var btn = document.getElementById("addPenBtn");
 var status = document.getElementById("adminStatus");
 var fileInput = document.getElementById("penPhoto");
-var file = fileInput.files[0];
-if (!file) return;
+var title = document.getElementById("penTitle").value.trim();
+var description = document.getElementById("penDesc").value.trim();
+var price = Number(document.getElementById("penPrice").value);
+var file = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+if (!file) {
+status.style.color = "var(--danger)";
+status.textContent = "Оберіть фото ручки!";
+return;
+}
+if (!title || !price) {
+status.style.color = "var(--danger)";
+status.textContent = "Вкажіть назву та ціну!";
+return;
+}
 btn.disabled = true;
 btn.textContent = "Завантаження фото...";
-status.textContent = "";
+status.style.color = "var(--text)";
+status.textContent = "Завантажуємо фото в базу...";
 try {
-var fileExt = file.name.split(".").pop();
+var fileExt = file.name.split(".").pop() || "jpg";
 var fileName = Date.now() + "_" + Math.random().toString(36).substring(2, 8) + "." + fileExt;
 var uploadRes = await fetch(CONFIG.SUPABASE_URL + "/storage/v1/object/pen-photos/" + fileName, {
 method: "POST",
@@ -346,11 +354,11 @@ headers: {
 },
 body: file
 });
-if (!uploadRes.ok) throw new Error("Фото не завантажилось: " + await uploadRes.text());
+if (!uploadRes.ok) {
+var errTxt = await uploadRes.text();
+throw new Error("Помилка фото (" + uploadRes.status + "): " + errTxt);
+}
 var publicUrl = CONFIG.SUPABASE_URL + "/storage/v1/object/public/pen-photos/" + fileName;
-var title = document.getElementById("penTitle").value.trim();
-var description = document.getElementById("penDesc").value.trim();
-var price = Number(document.getElementById("penPrice").value);
 var insertRes = await fetch(CONFIG.SUPABASE_URL + "/rest/v1/pens", {
 method: "POST",
 headers: {
@@ -361,10 +369,16 @@ headers: {
 },
 body: JSON.stringify({ title: title, description: description, price: price, image_url: publicUrl })
 });
-if (!insertRes.ok) throw new Error("Помилка запису в базу: " + await insertRes.text());
-document.getElementById("addPenForm").reset();
+if (!insertRes.ok) {
+var insTxt = await insertRes.text();
+throw new Error("Помилка таблиці (" + insertRes.status + "): " + insTxt);
+}
+fileInput.value = "";
+document.getElementById("penTitle").value = "";
+document.getElementById("penDesc").value = "";
+document.getElementById("penPrice").value = "";
 status.style.color = "green";
-status.textContent = "✅ Ручку додано на вітрину!";
+status.textContent = "✅ Ручку успішно додано на вітрину!";
 await loadPens();
 } catch (err) {
 status.style.color = "var(--danger)";
@@ -417,5 +431,3 @@ alert("Помилка видалення: " + err.message);
 }
 window.updateCartUI();
 loadPens();
-
-
