@@ -2,61 +2,58 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Майстерня Нікіти</title>
+  <script src="https://telegram.org"></script>
   <style>
     :root {
-      --bg: #f6f5f2;
-      --card: #ffffff;
-      --text: #1c1b18;
-      --muted: #6b6860;
-      --accent: #b8860b;
-      --accent-hover: #9a6f08;
+      --bg: var(--tg-theme-bg-color, #f6f5f2);
+      --card: var(--tg-theme-secondary-bg-color, #ffffff);
+      --text: var(--tg-theme-text-color, #1c1b18);
+      --muted: var(--tg-theme-hint-color, #6b6860);
+      --accent: var(--tg-theme-button-color, #b8860b);
+      --accent-text: var(--tg-theme-button-text-color, #ffffff);
       --danger: #c0392b;
-      --border: #e5e2dc;
+      --border: rgba(128, 128, 128, 0.2);
       --radius: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 80px; }
-    header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; padding: 16px 20px; }
-    .header-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .logo { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.5px; }
-    .header-actions { display: flex; gap: 10px; align-items: center; }
-    button { cursor: pointer; border: none; border-radius: 10px; font-weight: 600; font-size: 0.95rem; transition: 0.2s; padding: 10px 16px; }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-hover); }
+    body { background: var(--bg); color: var(--text); line-height: 1.45; padding-bottom: 80px; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; padding: 12px 16px; }
+    .header-inner { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .logo { font-size: 1.15rem; font-weight: 700; }
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+    button { cursor: pointer; border: none; border-radius: 10px; font-weight: 600; font-size: 0.9rem; padding: 9px 14px; transition: opacity 0.2s; }
+    button:active { opacity: 0.8; }
+    .btn-primary { background: var(--accent); color: var(--accent-text); }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn-outline:hover { background: #efede8; }
-    .btn-danger { background: var(--danger); color: #fff; padding: 8px 12px; font-size: 0.85rem; }
-    .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
-    .hero { text-align: center; margin-bottom: 36px; }
-    .hero h1 { font-size: 2rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 24px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
-    .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.06); }
-    .card img { width: 100%; height: 260px; object-fit: cover; background: #eceae4; cursor: pointer; }
-    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
-    .card-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
-    .card-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; flex: 1; white-space: pre-line; }
-    .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; }
-    .price { font-size: 1.2rem; font-weight: 700; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
-    .modal { background: var(--card); border-radius: var(--radius); max-width: 480px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px; position: relative; }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .modal-header h2 { font-size: 1.3rem; }
+    .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 0.8rem; }
+    .container { max-width: 900px; margin: 16px auto; padding: 0 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+    .card img { width: 100%; height: 220px; object-fit: cover; background: rgba(128,128,128,0.1); cursor: pointer; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+    .card-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+    .card-desc { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; flex: 1; white-space: pre-line; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; }
+    .price { font-size: 1.1rem; font-weight: 700; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 9999; }
+    .modal { background: var(--card); color: var(--text); border-radius: var(--radius); max-width: 440px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 20px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-header h2 { font-size: 1.2rem; }
     .close-btn { background: none; font-size: 1.5rem; padding: 0 6px; color: var(--muted); }
-    .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
-    input, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 1rem; background: #faf9f6; }
-    textarea { resize: vertical; min-height: 80px; }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 10px; }
-    .cart-total { font-size: 1.2rem; font-weight: 700; text-align: right; margin: 16px 0; }
-    .lightbox-img { width: 100%; border-radius: 10px; max-height: 75vh; object-fit: contain; }
-    .admin-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
-    .admin-item img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
+    input, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 1rem; background: var(--bg); color: var(--text); }
+    textarea { resize: vertical; min-height: 70px; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); gap: 8px; }
+    .cart-total { font-size: 1.1rem; font-weight: 700; text-align: right; margin: 14px 0; }
+    .lightbox-img { width: 100%; border-radius: 10px; max-height: 70vh; object-fit: contain; }
+    .admin-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .admin-item img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
     .admin-item-info { flex: 1; }
-    .empty-state { text-align: center; padding: 60px 20px; color: var(--muted); grid-column: 1 / -1; }
-    .status-msg { margin-top: 10px; font-size: 0.9rem; text-align: center; }
+    .empty-state { text-align: center; padding: 50px 16px; color: var(--muted); grid-column: 1 / -1; }
+    .status-msg { margin-top: 10px; font-size: 0.85rem; text-align: center; }
   </style>
 </head>
 <body>
@@ -65,16 +62,13 @@
   <div class="header-inner">
     <div class="logo" id="siteLogo">Майстерня Нікіти</div>
     <div class="header-actions">
-      <button type="button" class="btn-outline" id="btnOpenAdmin">⚙️ Адмін</button>
-      <button type="button" class="btn-primary" id="btnOpenCart">🛒 Кошик (<span id="cartCount">0</span>)</button>
+      <button type="button" class="btn-outline" onclick="document.getElementById('adminModal').style.display='flex'">⚙️ Адмін</button>
+      <button type="button" class="btn-primary" onclick="document.getElementById('cartModal').style.display='flex'; if(window.updateCartUI) window.updateCartUI();">🛒 (<span id="cartCount">0</span>)</button>
     </div>
   </div>
 </header>
 
 <main class="container">
-  <section class="hero">
-    <h1 id="heroTitle">Майстерня Нікіти</h1>
-  </section>
   <section class="grid" id="catalog">
     <div class="empty-state">Завантаження вітрини...</div>
   </section>
@@ -84,7 +78,7 @@
   <div class="modal">
     <div class="modal-header">
       <h2>Ваше замовлення</h2>
-      <button type="button" class="close-btn" id="btnCloseCart">&times;</button>
+      <button type="button" class="close-btn" onclick="document.getElementById('cartModal').style.display='none'">&times;</button>
     </div>
     <div id="cartItems"></div>
     <div class="cart-total" id="cartTotal"></div>
@@ -94,12 +88,12 @@
         <input type="text" id="custName" required placeholder="Як до вас звертатися?" />
       </div>
       <div class="form-group">
-        <label>Телефон або нік у Telegram *</label>
-        <input type="text" id="custContact" required placeholder="+380... або @username" />
+        <label>Telegram або телефон *</label>
+        <input type="text" id="custContact" required placeholder="@username або +380..." />
       </div>
       <div class="form-group">
-        <label>Коментар (доставка, гравіювання тощо)</label>
-        <textarea id="custComment" placeholder="Місто, відділення Нової Пошти або побажання"></textarea>
+        <label>Коментар (доставка, побажання)</label>
+        <textarea id="custComment" placeholder="Місто, відділення Нової Пошти..."></textarea>
       </div>
       <button type="submit" class="btn-primary" style="width: 100%;" id="orderSubmitBtn">Оформити замовлення</button>
       <div class="status-msg" id="orderStatus"></div>
@@ -111,21 +105,21 @@
   <div class="modal">
     <div class="modal-header">
       <h2>Адмін-панель</h2>
-      <button type="button" class="close-btn" id="btnCloseAdmin">&times;</button>
+      <button type="button" class="close-btn" onclick="document.getElementById('adminModal').style.display='none'">&times;</button>
     </div>
     <div id="adminLoginView">
       <div class="form-group">
-        <label>Введіть пароль майстра</label>
-        <input type="password" id="adminPassInput" placeholder="Пароль" />
+        <label>Пароль майстра</label>
+        <input type="password" id="adminPassInput" placeholder="Введіть пароль" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('btnLoginSubmit').click();}" />
       </div>
-      <button type="button" class="btn-primary" style="width: 100%;" id="btnLoginSubmit">Увійти</button>
+      <button type="button" class="btn-primary" style="width: 100%;" id="btnLoginSubmit" onclick="if(document.getElementById('adminPassInput').value.trim()==='nikita2026'){document.getElementById('adminLoginView').style.display='none';document.getElementById('adminPanelView').style.display='block';window.isAdmin=true;if(window.renderAdminList)window.renderAdminList();}else{document.getElementById('loginError').textContent='Невірний пароль';}">Увійти</button>
       <div class="status-msg" id="loginError" style="color: var(--danger);"></div>
     </div>
     <div id="adminPanelView" style="display: none;">
-      <h3 style="margin-bottom: 12px;">Додати нову ручку</h3>
+      <h3 style="margin-bottom: 10px; font-size: 1rem;">Додати нову ручку</h3>
       <form id="addPenForm">
         <div class="form-group">
-          <label>Фото ручки (з галереї або камери) *</label>
+          <label>Фото ручки *</label>
           <input type="file" id="penPhoto" accept="image/*" required />
         </div>
         <div class="form-group">
@@ -134,132 +128,86 @@
         </div>
         <div class="form-group">
           <label>Опис</label>
-          <textarea id="penDesc" placeholder="Опис виробу..."></textarea>
+          <textarea id="penDesc" placeholder="Матеріал, фурнітура, стрижень..."></textarea>
         </div>
         <div class="form-group">
-          <label>Ціна (<span class="currency-label">грн</span>) *</label>
+          <label>Ціна (грн) *</label>
           <input type="number" id="penPrice" required min="1" step="any" placeholder="1500" />
         </div>
-        <button type="submit" class="btn-primary" style="width: 100%;" id="addPenBtn">Опублікувати на вітрину</button>
+        <button type="submit" class="btn-primary" style="width: 100%;" id="addPenBtn">Опублікувати</button>
         <div class="status-msg" id="adminStatus"></div>
       </form>
-      <hr style="margin: 24px 0; border: none; border-top: 1px solid var(--border);" />
-      <h3 style="margin-bottom: 12px;">Товари на вітрині (видалення проданих)</h3>
+      <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border);" />
+      <h3 style="margin-bottom: 10px; font-size: 1rem;">Товари на вітрині</h3>
       <div id="adminItemsList"></div>
     </div>
   </div>
 </div>
 
-<div class="modal-backdrop" id="photoModal">
-  <div class="modal" style="max-width: 700px; text-align: center;">
+<div class="modal-backdrop" id="photoModal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal" style="max-width: 600px; text-align: center;">
     <div class="modal-header">
       <h2 id="photoModalTitle"></h2>
-      <button type="button" class="close-btn" id="btnClosePhoto">&times;</button>
+      <button type="button" class="close-btn" onclick="document.getElementById('photoModal').style.display='none'">&times;</button>
     </div>
     <img id="photoModalImg" class="lightbox-img" src="" alt="" />
   </div>
 </div>
 
 <script>
+  var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  if (tg) {
+    tg.ready();
+    tg.expand();
+    if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+      var u = tg.initDataUnsafe.user;
+      var fullName = [u.first_name, u.last_name].filter(Boolean).join(" ");
+      if (fullName) document.getElementById("custName").value = fullName;
+      if (u.username) document.getElementById("custContact").value = "@" + u.username;
+    }
+  }
+
   var CONFIG = {
     SITE_TITLE: "Майстерня Нікіти",
     CURRENCY: "грн",
-    ADMIN_PASSWORD: "nikita2026",
     TELEGRAM_BOT_TOKEN: "9145615994:AAFRQVe4IafN_fDxWyJpv_46gdcpbUmTULc",
     TELEGRAM_CHAT_ID: "5549581246",
     SUPABASE_URL: "https://supabase.co",
     SUPABASE_KEY: "sb_publishable_qvzA3TS_tOTX5d_aqFD76g_x3ZYBkda"
   };
 
-  document.title = CONFIG.SITE_TITLE;
-  document.getElementById("siteLogo").textContent = CONFIG.SITE_TITLE;
-  document.getElementById("heroTitle").textContent = CONFIG.SITE_TITLE;
-  var curLabels = document.querySelectorAll(".currency-label");
-  for (var i = 0; i < curLabels.length; i++) {
-    curLabels[i].textContent = CONFIG.CURRENCY;
-  }
-
   var pens = [];
   var cart = [];
-  try {
-    cart = JSON.parse(localStorage.getItem("nikita_cart") || "[]");
-  } catch (e) {
-    cart = [];
-  }
-  var isAdmin = false;
-
-  var sbHeaders = {
-    "apikey": CONFIG.SUPABASE_KEY,
-    "Authorization": "Bearer " + CONFIG.SUPABASE_KEY
-  };
-
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, function(m) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m];
-    });
-  }
-
-  function showModal(id) {
-    document.getElementById(id).style.display = "flex";
-  }
-
-  function hideModal(id) {
-    document.getElementById(id).style.display = "none";
-  }
-
-  function checkLogin() {
-    var pass = document.getElementById("adminPassInput").value.trim();
-    if (pass === CONFIG.ADMIN_PASSWORD) {
-      isAdmin = true;
 Будьте обачні, використовуючи код.
-document.getElementById("adminLoginView").style.display = "none";
-document.getElementById("adminPanelView").style.display = "block";
-document.getElementById("loginError").textContent = "";
-renderAdminList();
-} else {
-document.getElementById("loginError").textContent = "Невірний пароль";
+try { cart = JSON.parse(localStorage.getItem("nikita_cart") || "[]"); } catch (e) { cart = []; }
+window.isAdmin = false;
+var sbHeaders = {
+"apikey": CONFIG.SUPABASE_KEY,
+"Authorization": "Bearer " + CONFIG.SUPABASE_KEY
+};
+function escapeHtml(str) {
+return String(str).replace(/[&<>"']/g, function(m) {
+return { "&": "&", "<": "<", ">": ">", """: """, "'": "'" }[m];
+});
 }
-}
-document.getElementById("btnOpenAdmin").onclick = function() {
-showModal("adminModal");
-if (isAdmin) renderAdminList();
-};
-document.getElementById("btnCloseAdmin").onclick = function() {
-hideModal("adminModal");
-};
-document.getElementById("btnLoginSubmit").onclick = checkLogin;
-document.getElementById("adminPassInput").onkeydown = function(e) {
-if (e.key === "Enter") {
-e.preventDefault();
-checkLogin();
-}
-};
-document.getElementById("btnOpenCart").onclick = function() {
-document.getElementById("orderStatus").textContent = "";
-updateCartUI();
-showModal("cartModal");
-};
-document.getElementById("btnCloseCart").onclick = function() {
-hideModal("cartModal");
-};
-document.getElementById("btnClosePhoto").onclick = function() {
-hideModal("photoModal");
-};
-document.getElementById("photoModal").onclick = function(e) {
-if (e.target.id === "photoModal") hideModal("photoModal");
-};
 async function loadPens() {
 var catalog = document.getElementById("catalog");
+var controller = new AbortController();
+var timer = setTimeout(function() { controller.abort(); }, 7000);
 try {
 var res = await fetch(CONFIG.SUPABASE_URL + "/rest/v1/pens?select=*&order=created_at.desc", {
-headers: sbHeaders
+headers: sbHeaders,
+signal: controller.signal
 });
-if (!res.ok) throw new Error("HTTP " + res.status);
+clearTimeout(timer);
+if (!res.ok) throw new Error("Код бази: " + res.status);
 pens = await res.json();
 renderCatalog();
-if (isAdmin) renderAdminList();
+if (window.isAdmin) window.renderAdminList();
 } catch (err) {
-catalog.innerHTML = "<div class="empty-state">Помилка завантаження: " + escapeHtml(err.message) + "";
+clearTimeout(timer);
+var msg = err.name === "AbortError" ? "Немає зв'язку з базою даних (перевірте інтернет або VPN)." : err.message;
+catalog.innerHTML = "<div class="empty-state">" + escapeHtml(msg) + "";
 }
 }
 function renderCatalog() {
@@ -288,13 +236,11 @@ var p = pens[index];
 if (!p) return;
 document.getElementById("photoModalImg").src = p.image_url;
 document.getElementById("photoModalTitle").textContent = p.title;
-showModal("photoModal");
+document.getElementById("photoModal").style.display = "flex";
 }
-function updateCartUI() {
+window.updateCartUI = function() {
 document.getElementById("cartCount").textContent = cart.length;
-try {
-localStorage.setItem("nikita_cart", JSON.stringify(cart));
-} catch (e) {}
+try { localStorage.setItem("nikita_cart", JSON.stringify(cart)); } catch (e) {}
 var container = document.getElementById("cartItems");
 var totalEl = document.getElementById("cartTotal");
 var formEl = document.getElementById("orderForm");
@@ -312,13 +258,13 @@ total += Number(cart[i].price);
 html += "<div class="cart-item">" +
 "" + escapeHtml(cart[i].title) + "
 " +
-"<span style="color: var(--muted); font-size: 0.9rem;">" + cart[i].price + " " + CONFIG.CURRENCY + "" +
+"<span style="color: var(--muted); font-size: 0.85rem;">" + cart[i].price + " " + CONFIG.CURRENCY + "" +
 "<button type="button" class="btn-danger" onclick="removeFromCart(" + i + ")">✕" +
 "";
 }
 container.innerHTML = html;
 totalEl.textContent = "Разом: " + total + " " + CONFIG.CURRENCY;
-}
+};
 function addToCart(id) {
 var pen = null;
 for (var i = 0; i < pens.length; i++) {
@@ -327,16 +273,17 @@ if (pens[i].id === id) { pen = pens[i]; break; }
 if (!pen) return;
 for (var j = 0; j < cart.length; j++) {
 if (cart[j].id === id) {
-alert("Ця ручка вже у вашому кошику.");
+if (tg && tg.showAlert) tg.showAlert("Ця ручка вже у вашому кошику.");
+else alert("Ця ручка вже у вашому кошику.");
 return;
 }
 }
 cart.push({ id: pen.id, title: pen.title, price: pen.price });
-updateCartUI();
+window.updateCartUI();
 }
 function removeFromCart(index) {
 cart.splice(index, 1);
-updateCartUI();
+window.updateCartUI();
 }
 document.getElementById("orderForm").onsubmit = async function(e) {
 e.preventDefault();
@@ -354,23 +301,21 @@ for (var i = 0; i < cart.length; i++) {
 total += Number(cart[i].price);
 lines.push((i + 1) + ". " + cart[i].title + " — " + cart[i].price + " " + CONFIG.CURRENCY);
 }
-var message = "🖋 Нове замовлення з сайту!\n\n👤 Клієнт: " + name + "\n📞 Контакт: " + contact + "\n💬 Коментар: " + (comment || "—") + "\n\n📦 Обрані ручки:\n" + lines.join("\n") + "\n\n💰 Сума: " + total + " " + CONFIG.CURRENCY;
+var message = "🖋 Нове замовлення з вітрини!\n\n👤 Клієнт: " + name + "\n📞 Контакт: " + contact + "\n💬 Коментар: " + (comment || "—") + "\n\n📦 Обрані ручки:\n" + lines.join("\n") + "\n\n💰 Сума: " + total + " " + CONFIG.CURRENCY;
 try {
 var res = await fetch("telegram.org" + CONFIG.TELEGRAM_BOT_TOKEN + "/sendMessage", {
 method: "POST",
 headers: { "Content-Type": "application/json" },
-body: JSON.stringify({
-chat_id: CONFIG.TELEGRAM_CHAT_ID,
-text: message
-})
+body: JSON.stringify({ chat_id: CONFIG.TELEGRAM_CHAT_ID, text: message })
 });
 var data = await res.json();
 if (!data.ok) throw new Error(data.description || "Помилка Telegram API");
 cart = [];
-updateCartUI();
-document.getElementById("orderForm").reset();
+window.updateCartUI();
+document.getElementById("custComment").value = "";
 status.style.color = "green";
-status.textContent = "✅ Замовлення успішно надіслано майстру! Очікуйте на зв’язок.";
+status.textContent = "✅ Замовлення надіслано майстру! Очікуйте на зв’язок.";
+if (tg && tg.showAlert) tg.showAlert("Замовлення успішно надіслано майстру!");
 } catch (err) {
 status.style.color = "var(--danger)";
 status.textContent = "❌ Помилка: " + err.message;
@@ -401,10 +346,7 @@ headers: {
 },
 body: file
 });
-if (!uploadRes.ok) {
-var errText = await uploadRes.text();
-throw new Error("Фото не завантажилось: " + errText);
-}
+if (!uploadRes.ok) throw new Error("Фото не завантажилось: " + await uploadRes.text());
 var publicUrl = CONFIG.SUPABASE_URL + "/storage/v1/object/public/pen-photos/" + fileName;
 var title = document.getElementById("penTitle").value.trim();
 var description = document.getElementById("penDesc").value.trim();
@@ -419,10 +361,7 @@ headers: {
 },
 body: JSON.stringify({ title: title, description: description, price: price, image_url: publicUrl })
 });
-if (!insertRes.ok) {
-var errInsert = await insertRes.text();
-throw new Error("Помилка запису в базу: " + errInsert);
-}
+if (!insertRes.ok) throw new Error("Помилка запису в базу: " + await insertRes.text());
 document.getElementById("addPenForm").reset();
 status.style.color = "green";
 status.textContent = "✅ Ручку додано на вітрину!";
@@ -432,10 +371,10 @@ status.style.color = "var(--danger)";
 status.textContent = "❌ " + err.message;
 } finally {
 btn.disabled = false;
-btn.textContent = "Опублікувати на вітрину";
+btn.textContent = "Опублікувати";
 }
 };
-function renderAdminList() {
+window.renderAdminList = function() {
 var list = document.getElementById("adminItemsList");
 if (!pens || pens.length === 0) {
 list.innerHTML = "<p style="color: var(--muted);">Немає доданих товарів.";
@@ -453,7 +392,7 @@ html += "<div class="admin-item">" +
 "";
 }
 list.innerHTML = html;
-}
+};
 async function deletePen(index) {
 var p = pens[index];
 if (!p) return;
@@ -476,5 +415,7 @@ await loadPens();
 alert("Помилка видалення: " + err.message);
 }
 }
-updateCartUI();
+window.updateCartUI();
 loadPens();
+
+
